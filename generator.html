@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Generador de Patrones de Crochet Circular Gratis — Crocheted Dreams Studio</title>
+    <meta
+      name="description"
+      content="Herramienta gratuita sin registro para crear patrones de crochet circular: calcula vueltas, aumentos escalonados, diagrama radial SVG y exportación a PNG/PDF."
+    />
+    <link rel="canonical" href="https://crocheteddreams.studio/generator.html" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Crocheted Dreams Studio" />
+    <meta property="og:title" content="Generador de Patrones de Crochet Circular — Crocheted Dreams" />
+    <meta
+      property="og:description"
+      content="Diseña círculos planos perfectos en crochet: punto bajo, medio punto alto o punto alto, paleta de colores y descarga en SVG, PNG o PDF 100% en tu navegador."
+    />
+    <meta property="og:url" content="https://crocheteddreams.studio/generator.html" />
+    <meta property="og:image" content="https://crocheteddreams.studio/images/og-image.jpg" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Circular Crochet Pattern Generator",
+            "url": "https://crocheteddreams.studio/generator.html",
+            "applicationCategory": "DesignApplication",
+            "operatingSystem": "Web",
+            "isAccessibleForFree": true,
+            "inLanguage": ["es", "en"],
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "EUR"
+            },
+            "description": "Generador interactivo gratuito de patrones de crochet circular con cálculo automático de aumentos, diagrama SVG y exportación a PNG y PDF en el navegador."
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "¿Cómo evito que mi círculo de crochet forme un hexágono con esquinas marcadas?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Activa la opción 'Escalonar aumentos' en el generador. De este modo los aumentos de las vueltas pares se desplazan respecto a la vuelta anterior para lograr un contorno perfectamente redondo."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Cuántos puntos iniciales necesito en el anillo mágico según el punto?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Para mantener un disco plano sin ondas ni efecto cuenco, la regla clásica parte de 6 puntos en punto bajo (pb), 8 puntos en medio punto alto (mpa) y 12 puntos en punto alto (pa)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Necesito registrarme o pagar para descargar el PDF o SVG?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Todo el cálculo, el diagrama vectorial y la generación del archivo PDF/PNG ocurren 100% en tu navegador sin registro ni costes."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <script type="module" crossorigin src="./assets/generator-0xLFqG-r.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/main-BNPZvY5R.js">
+    <link rel="stylesheet" crossorigin href="./assets/main-CXjNlW2_.css">
+    <link rel="stylesheet" crossorigin href="./assets/generator-ChCMyOyl.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al generador</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-mark" href="./">
+          Crocheted Dreams <span>Studio</span>
+        </a>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          Menú
+        </button>
+
+        <nav id="site-nav" class="site-nav" data-site-nav aria-label="Navegación principal">
+          <a class="nav-link" href="./#estudio">Estudio</a>
+          <a class="nav-link" href="./#piezas">Piezas</a>
+          <a class="nav-link" href="./#encargos">Encargos</a>
+          <a class="nav-link nav-link--cta" href="./generator.html" aria-current="page">Generador de patrones</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <section class="gen-hero">
+        <div class="container">
+          <span class="eyebrow">Herramienta gratuita · 100% Client-Side</span>
+          <h1>Circular Crochet Pattern Generator</h1>
+          <p>
+            Calcula al instante las vueltas de tu tejido circular, distribuye o escalona aumentos,
+            previsualiza el diagrama radial con símbolos estándar y descarga tu patrón gratis en SVG, PNG o PDF.
+          </p>
+        </div>
+      </section>
+
+      <section class="container gen-workspace" aria-label="Espacio de diseño de patrón">
+        <form id="generator-form" class="gen-controls" onsubmit="return false">
+          <div class="control-group">
+            <span class="control-label">Tipo de punto</span>
+            <div class="segmented" role="radiogroup" aria-label="Tipo de punto">
+              <input id="st-sc" type="radio" name="stitch" value="sc" checked />
+              <label for="st-sc">pb / sc</label>
+              <input id="st-hdc" type="radio" name="stitch" value="hdc" />
+              <label for="st-hdc">mpa / hdc</label>
+              <input id="st-dc" type="radio" name="stitch" value="dc" />
+              <label for="st-dc">pa / dc</label>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <label class="control-label" for="ctrl-rounds-range">Número de vueltas</label>
+              <span class="control-value" id="val-rounds">8</span>
+            </div>
+            <div class="range-pair">
+              <input id="ctrl-rounds-range" type="range" min="1" max="40" value="8" />
+              <input id="ctrl-rounds-num" class="num-input" type="number" min="1" max="40" value="8" aria-label="Número de vueltas exacto" />
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <label class="control-label" for="ctrl-base-range">Puntos iniciales (anillo mágico)</label>
+              <span class="control-value" id="val-base">6</span>
+            </div>
+            <div class="range-pair">
+              <input id="ctrl-base-range" type="range" min="4" max="16" value="6" />
+              <input id="ctrl-base-num" class="num-input" type="number" min="4" max="16" value="6" aria-label="Puntos iniciales exactos" />
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <label class="control-label" for="ctrl-inc-range">Aumentos por vuelta</label>
+              <span class="control-value" id="val-inc">6</span>
+            </div>
+            <div class="range-pair">
+              <input id="ctrl-inc-range" type="range" min="1" max="24" value="6" />
+              <input id="ctrl-inc-num" class="num-input" type="number" min="1" max="24" value="6" aria-label="Aumentos por vuelta exactos" />
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="checkbox-label">
+              <input id="ctrl-staggered" type="checkbox" checked />
+              <span>Escalonar aumentos en vueltas pares (contorno redondo sin esquinas)</span>
+            </label>
+            <label class="checkbox-label">
+              <input id="ctrl-numbers" type="checkbox" checked />
+              <span>Mostrar números de vuelta en el diagrama</span>
+            </label>
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <span class="control-label">Paleta de colores (1 a 6)</span>
+              <button type="button" id="btn-add-color" class="preset-btn">+ Añadir</button>
+            </div>
+            <div id="palette-presets" class="palette-presets" aria-label="Paletas predefinidas"></div>
+            <div id="palette-swatches" class="palette-swatches"></div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <label class="control-label" for="ctrl-colorevery-range">Vueltas por color</label>
+              <span class="control-value" id="val-colorevery">2</span>
+            </div>
+            <div class="range-pair">
+              <input id="ctrl-colorevery-range" type="range" min="1" max="10" value="2" />
+              <input id="ctrl-colorevery-num" class="num-input" type="number" min="1" max="10" value="2" aria-label="Vueltas por color exactas" />
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Terminología</span>
+            <div class="segmented segmented--two" role="radiogroup" aria-label="Terminología del patrón">
+              <input id="term-es" type="radio" name="terms" value="es" checked />
+              <label for="term-es">Español (pb/pa)</label>
+              <input id="term-us" type="radio" name="terms" value="us" />
+              <label for="term-us">US (sc/dc)</label>
+            </div>
+          </div>
+        </form>
+
+        <div class="gen-preview">
+          <div class="stats-bar" aria-live="polite">
+            <div>
+              <div class="stat-value" id="stat-rounds">8</div>
+              <div class="stat-label">Vueltas</div>
+            </div>
+            <div>
+              <div class="stat-value" id="stat-total">216</div>
+              <div class="stat-label">Puntos totales</div>
+            </div>
+            <div>
+              <div class="stat-value" id="stat-diameter">~8 cm</div>
+              <div class="stat-label">Diámetro est.</div>
+            </div>
+          </div>
+
+          <div id="diagram-stage" class="diagram-stage"></div>
+
+          <div class="export-toolbar" aria-label="Exportar patrón">
+            <button type="button" id="btn-export-pdf" class="btn btn--primary btn--sm">Descargar PDF</button>
+            <button type="button" id="btn-export-png" class="btn btn--sm">Descargar PNG</button>
+            <button type="button" id="btn-export-svg" class="btn btn--sm">Descargar SVG</button>
+            <button type="button" id="btn-copy-text" class="btn btn--sm">Copiar texto</button>
+            <button type="button" id="btn-print" class="btn btn--sm">Imprimir</button>
+            <button type="button" id="btn-copy-link" class="btn btn--accent btn--sm">Copiar enlace</button>
+            <span id="export-feedback" class="export-feedback" role="status" aria-live="polite"></span>
+          </div>
+
+          <article class="instructions-card" aria-label="Instrucciones paso a paso">
+            <h2 style="font-size: var(--text-2xl);">Instrucciones vuelta a vuelta</h2>
+            <div class="instructions-legend">
+              <p id="pattern-legend"></p>
+              <p id="pattern-closing" style="margin-top: 0.4rem;"></p>
+            </div>
+            <ol id="rounds-list" class="rounds-list"></ol>
+          </article>
+        </div>
+      </section>
+
+      <div class="container">
+        <div class="ad-slot" data-ad-slot="generator-mid" aria-label="Espacio publicitario"></div>
+      </div>
+
+      <section class="section affiliate-section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Selección del taller</span>
+            <h2>Materiales Recomendados</h2>
+            <p>
+              Ganchillos, hilaturas circulares y accesorios que utilizamos habitualmente en nuestras
+              pruebas de patrón.
+            </p>
+          </div>
+          <div id="affiliate-grid" class="affiliate-grid"></div>
+          <p class="affiliate-disclosure">
+            Aviso de transparencia: algunos enlaces pueden ser de afiliados; si realizas una compra, el
+            estudio recibe una pequeña comisión sin coste adicional para ti, ayudando a mantener esta
+            herramienta gratuita.
+          </p>
+        </div>
+      </section>
+
+      <section class="section newsletter-section">
+        <div class="container">
+          <div class="newsletter-box">
+            <div>
+              <span class="eyebrow">Opcional · Sin muros de descarga</span>
+              <h2 style="font-size: var(--text-2xl); margin-top: 0.65rem;">
+                Recibe patrones gratuitos cada mes
+              </h2>
+              <p style="color: var(--color-ink-muted); margin-top: 0.65rem;">
+                Todas las descargas del generador son libres y directas. Si quieres recibir ideas de
+                prendas circulares y nuevos recursos del estudio, deja tu correo aquí.
+              </p>
+            </div>
+
+            <form class="newsletter-form" data-newsletter-form novalidate>
+              <input class="hp-field" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <div class="newsletter-row">
+                <label class="sr-only" for="gen-email">Correo electrónico</label>
+                <input
+                  id="gen-email"
+                  class="input-field"
+                  type="email"
+                  name="email"
+                  placeholder="tu@correo.com"
+                  required
+                  autocomplete="email"
+                />
+                <button type="submit" class="btn btn--primary">Recibir patrones</button>
+              </div>
+              <label class="checkbox-label">
+                <input type="checkbox" required />
+                <span>
+                  Acepto la <a href="./privacy.html">política de privacidad</a> y el envío opcional de
+                  patrones gratuitos.
+                </span>
+              </label>
+              <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="section faq-section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Guía rápida</span>
+            <h2>Preguntas frecuentes sobre tejido circular</h2>
+          </div>
+          <div class="faq-list">
+            <article class="faq-item">
+              <h3>¿Cómo consigo un círculo plano sin ondulaciones?</h3>
+              <p>
+                Respeta la proporción entre altura del punto y puntos iniciales: 6 pb, 8 mpa o 12 pa
+                en el anillo mágico, sumando esa misma cantidad de aumentos en cada vuelta. Si notas
+                que empieza a rizarse, reduce el número de aumentos por vuelta o sube medio milímetro el
+                ganchillo.
+              </p>
+            </article>
+            <article class="faq-item">
+              <h3>¿Para qué sirve escalonar los aumentos?</h3>
+              <p>
+                Si colocas siempre los aumentos en la misma posición de cada vuelta, el tejido acaba
+                marcando un polígono (por ejemplo un hexágono). Al activar el escalonado, desplazamos los
+                aumentos en las vueltas pares para obtener una circunferencia limpia.
+              </p>
+            </article>
+            <article class="faq-item">
+              <h3>¿Cómo calculo el diámetro real de mi proyecto?</h3>
+              <p>
+                El generador estima el diámetro orientativo suponiendo una tensión media con hilo de
+                grosor medio (4 mm). Para piezas de ropa o sombreros a medida, teje una muestra de 4
+                vueltas, mide el radio y multiplica por el número total de vueltas deseadas.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© <span data-current-year>2026</span> Crocheted Dreams Studio. Arte ponible &amp; moda circular.</p>
+        <div class="footer-links">
+          <a href="./">Estudio</a>
+          <a data-instagram-link href="https://instagram.com/crocheteddreamsstudio" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="./privacy.html">Privacidad</a>
+        </div>
+      </div>
+    </footer>
+
+  </body>
+</html>

@@ -1,0 +1,2 @@
+# TODO: Descomenta y reemplaza pub-0000000000000000 con tu Publisher ID de Google AdSense cuando actives los anuncios.
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
