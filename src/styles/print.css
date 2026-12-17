@@ -1,0 +1,30 @@
+@media print {
+  .site-header,
+  .site-footer,
+  .gen-controls,
+  .export-toolbar,
+  .ad-slot,
+  .newsletter-section,
+  .affiliate-section,
+  .faq-section,
+  .skip-link {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .gen-workspace {
+    display: block;
+    padding: 0;
+  }
+
+  .diagram-stage,
+  .instructions-card,
+  .stats-bar {
+    border-color: #cccccc;
+    break-inside: avoid;
+  }
+}
