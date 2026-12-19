@@ -53,7 +53,24 @@
       }
     </script>
   </head>
-  <body>
+  <body class="is-preloading">
+    <!-- Editorial Preloader -->
+    <div class="preloader" data-preloader aria-label="Cargando Crocheted Dreams Studio">
+      <div class="preloader-lines" aria-hidden="true"></div>
+      <div class="preloader-inner">
+        <div class="preloader-monogram" aria-hidden="true">
+          <svg class="preloader-frame" viewBox="0 0 112 112" fill="none">
+            <rect class="frame-outer" x="2" y="2" width="108" height="108" />
+            <rect class="frame-inner" x="10" y="10" width="92" height="92" />
+          </svg>
+          <span class="preloader-letters">CD</span>
+        </div>
+        <p class="preloader-title">Crocheted Dreams</p>
+        <p class="preloader-subtitle">Avant-Garde Wearable Art</p>
+        <div class="preloader-bar" aria-hidden="true"></div>
+      </div>
+    </div>
+
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
     <header class="site-header">
@@ -68,23 +85,29 @@
           data-nav-toggle
           aria-expanded="false"
           aria-controls="site-nav"
+          aria-label="Abrir menú de navegación"
         >
-          Menú
+          <span class="nav-toggle-line" aria-hidden="true"></span>
+          <span class="nav-toggle-line" aria-hidden="true"></span>
+          <span class="nav-toggle-line" aria-hidden="true"></span>
         </button>
 
         <nav id="site-nav" class="site-nav" data-site-nav aria-label="Navegación principal">
           <a class="nav-link" href="#estudio">Estudio</a>
           <a class="nav-link" href="#piezas">Piezas</a>
+          <a class="nav-link" href="#por-que">Esencia</a>
           <a class="nav-link" href="#encargos">Encargos</a>
+          <a class="nav-link" href="#faq">FAQ</a>
           <a class="nav-link nav-link--cta" href="./generator.html">Generador de patrones</a>
         </nav>
       </div>
     </header>
+    <div class="nav-backdrop" data-nav-backdrop aria-hidden="true"></div>
 
     <main id="contenido">
       <section class="hero">
         <div class="container hero-grid">
-          <div data-reveal>
+          <div class="reveal">
             <span class="eyebrow">Avant-Garde Wearable Art · Moda Circular</span>
             <h1 class="hero-title">
               Crocheted Dreams
@@ -100,7 +123,7 @@
             </div>
           </div>
 
-          <figure data-reveal>
+          <figure class="reveal">
             <div class="hero-media">
               <img
                 src="./images/hero.jpg"
@@ -117,50 +140,124 @@
             </figcaption>
           </figure>
         </div>
+
+        <a class="scroll-indicator" href="#estudio" aria-label="Desplazar hacia el manifiesto">
+          <span class="scroll-mouse" aria-hidden="true"></span>
+          <span>Descubrir</span>
+        </a>
       </section>
 
-      <section id="estudio" class="section">
-        <div class="container manifesto-grid">
-          <div data-reveal>
-            <span class="eyebrow">01 / Manifiesto de estudio</span>
-            <p class="manifesto-quote" style="margin-top: 1rem;">
-              Cada puntada es una unidad estructural: sin patrones industriales, sin excedentes,
-              con el ritmo lento del ganchillo como forma de escultura corporal.
-            </p>
+      <div class="marquee" aria-label="Valores del estudio">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span class="marquee-item">Crochet Escultórico</span>
+            <span class="marquee-sep" aria-hidden="true"></span>
+            <span class="marquee-item">Moda Circular</span>
+            <span class="marquee-sep" aria-hidden="true"></span>
+            <span class="marquee-item">Piezas Únicas 1/1</span>
+            <span class="marquee-sep" aria-hidden="true"></span>
+            <span class="marquee-item">Fibras Recuperadas</span>
+            <span class="marquee-sep" aria-hidden="true"></span>
+            <span class="marquee-item">Geometría Radial</span>
+            <span class="marquee-sep" aria-hidden="true"></span>
+            <span class="marquee-item">Tejido a Mano</span>
+            <span class="marquee-sep" aria-hidden="true"></span>
           </div>
+          <div class="marquee-group" aria-hidden="true">
+            <span class="marquee-item">Crochet Escultórico</span>
+            <span class="marquee-sep" aria-hidden="true"></span>
+            <span class="marquee-item">Moda Circular</span>
+            <span class="marquee-sep" aria-hidden="true"></span>
+            <span class="marquee-item">Piezas Únicas 1/1</span>
+            <span class="marquee-sep" aria-hidden="true"></span>
+            <span class="marquee-item">Fibras Recuperadas</span>
+            <span class="marquee-sep" aria-hidden="true"></span>
+            <span class="marquee-item">Geometría Radial</span>
+            <span class="marquee-sep" aria-hidden="true"></span>
+            <span class="marquee-item">Tejido a Mano</span>
+            <span class="marquee-sep" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
 
-          <div class="manifesto-body" data-reveal>
-            <p>
-              Crocheted Dreams Studio nace como un laboratorio independiente entre el arte ponible y la
-              moda circular. Trabajamos exclusivamente con lotes finales de hilatura, algodones
-              regenerados y lanas sin teñir para dar forma a prendas que responden al movimiento del cuerpo.
-            </p>
-            <p>
-              Además de nuestras ediciones únicas y encargos a medida, compartimos de forma abierta un
-              generador interactivo de patrones circulares para que cualquier persona pueda calcular
-              vueltas, escalonar aumentos y descargar su propio diagrama técnico sin registros ni pagos.
-            </p>
-            <div class="manifesto-metrics">
-              <div>
-                <div class="metric-value">100%</div>
-                <div class="metric-label">Hecho a mano</div>
-              </div>
-              <div>
-                <div class="metric-value">0%</div>
-                <div class="metric-label">Desperdicio textil</div>
-              </div>
-              <div>
-                <div class="metric-value">1/1</div>
-                <div class="metric-label">Edición irrepetible</div>
+      <section id="estudio" class="section">
+        <div class="container">
+          <div class="manifesto-grid">
+            <div class="reveal">
+              <span class="eyebrow">01 / Manifiesto de estudio</span>
+              <p class="manifesto-quote" style="margin-top: 1rem;">
+                Cada puntada es una unidad estructural: sin patrones industriales, sin excedentes,
+                con el ritmo lento del ganchillo como forma de escultura corporal.
+              </p>
+              <div class="materials-pills" aria-label="Materiales y fibras">
+                <span class="material-pill">Lana cruda</span>
+                <span class="material-pill">Mohair recuperado</span>
+                <span class="material-pill">Algodón orgánico</span>
+                <span class="material-pill">Lino natural</span>
+                <span class="material-pill">Lotes de archivo</span>
               </div>
             </div>
+
+            <div class="manifesto-body reveal">
+              <p>
+                Crocheted Dreams Studio nace como un laboratorio independiente entre el arte ponible y la
+                moda circular. Trabajamos exclusivamente con lotes finales de hilatura, algodones
+                regenerados y lanas sin teñir para dar forma a prendas que responden al movimiento del cuerpo.
+              </p>
+              <p>
+                Además de nuestras ediciones únicas y encargos a medida, compartimos de forma abierta un
+                generador interactivo de patrones circulares para que cualquier persona pueda calcular
+                vueltas, escalonar aumentos y descargar su propio diagrama técnico sin registros ni pagos.
+              </p>
+              <div class="manifesto-metrics">
+                <div>
+                  <div class="metric-value">100%</div>
+                  <div class="metric-label">Hecho a mano</div>
+                </div>
+                <div>
+                  <div class="metric-value">0%</div>
+                  <div class="metric-label">Desperdicio textil</div>
+                </div>
+                <div>
+                  <div class="metric-value">1/1</div>
+                  <div class="metric-label">Edición irrepetible</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mvv-grid">
+            <article class="mvv-card reveal">
+              <span class="eyebrow">Misión</span>
+              <h3>Escultura textil consciente</h3>
+              <p>
+                Transformar fibras naturales y recuperadas en prendas de diseño irrepetible que
+                resistan el paso del tiempo y celebren el trabajo manual lento.
+              </p>
+            </article>
+            <article class="mvv-card reveal">
+              <span class="eyebrow">Visión</span>
+              <h3>Moda circular abierta</h3>
+              <p>
+                Impulsar una comunidad global donde el arte ponible y el conocimiento técnico del
+                tejido circular se compartan sin barreras.
+              </p>
+            </article>
+            <article class="mvv-card reveal">
+              <span class="eyebrow">Valores</span>
+              <h3>Rigor, oficio y cero exceso</h3>
+              <p>
+                Producción bajo demanda, transparencia en cada material, durabilidad estructural y
+                respeto por el tiempo real de cada puntada.
+              </p>
+            </article>
           </div>
         </div>
       </section>
 
       <section id="piezas" class="section">
         <div class="container">
-          <div class="section-head section-head--split" data-reveal>
+          <div class="section-head section-head--split reveal">
             <div>
               <span class="eyebrow">02 / Vitrina editorial</span>
               <h2 style="margin-top: 0.75rem;">Piezas de Archivo</h2>
@@ -175,10 +272,46 @@
         </div>
       </section>
 
+      <section id="por-que" class="section">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow">03 / Por qué elegirnos</span>
+            <h2>Artesanía de autor con precisión geométrica</h2>
+            <p>
+              Cada decisión de diseño une sensibilidad editorial, materiales nobles y un método de
+              construcción pensado para durar años.
+            </p>
+          </div>
+
+          <div class="why-grid">
+            <article class="why-card reveal">
+              <span class="why-num">01</span>
+              <h3>Diseño irrepetible</h3>
+              <p>Ninguna pieza se produce en serie: cada silueta nace numerada y ajustada al cuerpo.</p>
+            </article>
+            <article class="why-card reveal">
+              <span class="why-num">02</span>
+              <h3>Fibras seleccionadas</h3>
+              <p>Trabajamos con lanas sin teñir, mohair recuperado y algodones regenerados de archivo.</p>
+            </article>
+            <article class="why-card reveal">
+              <span class="why-num">03</span>
+              <h3>Estructura duradera</h3>
+              <p>Densidad de punto calibrada y acabados reforzados para mantener la forma uso tras uso.</p>
+            </article>
+            <article class="why-card reveal">
+              <span class="why-num">04</span>
+              <h3>Acompañamiento directo</h3>
+              <p>Asesoría personalizada en medidas, paleta cromática y cuidado de cada prenda.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <section id="encargos" class="section">
         <div class="container">
-          <div class="section-head" data-reveal>
-            <span class="eyebrow">03 / Encargos a medida</span>
+          <div class="section-head reveal">
+            <span class="eyebrow">04 / Encargos a medida</span>
             <h2>Comisiones &amp; Talleres</h2>
             <p>
               Cada encargo se diseña según tus medidas, paleta cromática y fibras disponibles en el
@@ -187,7 +320,7 @@
           </div>
 
           <div class="process-grid">
-            <article class="process-step" data-reveal>
+            <article class="process-step reveal">
               <span class="process-num">01</span>
               <h3>Conversación &amp; Silueta</h3>
               <p>
@@ -195,7 +328,7 @@
                 vía Instagram o correo electrónico.
               </p>
             </article>
-            <article class="process-step" data-reveal>
+            <article class="process-step reveal">
               <span class="process-num">02</span>
               <h3>Selección de Fibra Circular</h3>
               <p>
@@ -203,7 +336,7 @@
                 vueltas y densidad del punto.
               </p>
             </article>
-            <article class="process-step" data-reveal>
+            <article class="process-step reveal">
               <span class="process-num">03</span>
               <h3>Tejido &amp; Entrega</h3>
               <p>
@@ -213,7 +346,7 @@
             </article>
           </div>
 
-          <div class="commissions-cta" data-reveal>
+          <div class="commissions-cta reveal">
             <div>
               <h3 style="font-size: var(--text-xl);">¿Quieres encargar una pieza única?</h3>
               <p style="color: var(--color-ink-muted); margin-top: 0.35rem;">
@@ -240,9 +373,9 @@
 
       <section class="section">
         <div class="container">
-          <div class="teaser-box" data-reveal>
+          <div class="teaser-box reveal">
             <div>
-              <span class="eyebrow">04 / Herramienta abierta</span>
+              <span class="eyebrow">05 / Herramienta abierta</span>
               <h2>Circular Crochet Pattern Generator</h2>
               <p>
                 Configura el número de vueltas, tipo de punto (pb, mpa, pa), aumentos escalonados y
@@ -274,9 +407,45 @@
         </div>
       </section>
 
+      <section id="faq" class="section faq-section">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow">06 / Preguntas frecuentes</span>
+            <h2>Dudas sobre encargos y piezas</h2>
+          </div>
+
+          <div class="faq-accordion reveal">
+            <details class="faq-details" open>
+              <summary class="faq-summary">¿Cuánto tarda un encargo a medida?</summary>
+              <div class="faq-answer">
+                Cada prenda se teje íntegramente a mano bajo pedido. El plazo habitual es de 2 a 4
+                semanas según la complejidad del punto, el tamaño y la disponibilidad de hilaturas
+                recuperadas en nuestro archivo.
+              </div>
+            </details>
+            <details class="faq-details">
+              <summary class="faq-summary">¿Puedo elegir la paleta de colores y el ajuste?</summary>
+              <div class="faq-answer">
+                Sí. Antes de comenzar te enviamos una propuesta cromática basada en las fibras
+                disponibles y definimos tus medidas exactas para que la caída sea completamente fiel a
+                tu cuerpo.
+              </div>
+            </details>
+            <details class="faq-details">
+              <summary class="faq-summary">¿Cómo debo cuidar una prenda de crochet artesanal?</summary>
+              <div class="faq-answer">
+                Recomendamos lavar a mano con agua fría y jabón neutro, sin retorcer, y secar en
+                horizontal sobre una toalla para preservar la geometría y elasticidad natural de la
+                fibra.
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
       <section class="section newsletter-section">
         <div class="container">
-          <div class="newsletter-box" data-reveal>
+          <div class="newsletter-box reveal">
             <div>
               <span class="eyebrow">Cuaderno del estudio</span>
               <h2 style="font-size: var(--text-2xl); margin-top: 0.65rem;">
@@ -350,6 +519,20 @@
         </div>
       </div>
     </footer>
+
+    <a
+      class="whatsapp-fab"
+      href="https://wa.me/?text=Hola%20Crocheted%20Dreams%20Studio%2C%20quisiera%20consultar%20por%20una%20pieza%20o%20encargo"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Escribir por WhatsApp a Crocheted Dreams Studio"
+    >
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+        <path
+          d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.8a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.71.97.99-3.62-.23-.37a9.82 9.82 0 1 1 8.31 4.6m8.4-18.23A11.82 11.82 0 0 0 12.05.08C5.49.08.16 5.42.16 11.97c0 2.1.55 4.15 1.59 5.95L.06 24l6.23-1.63a11.87 11.87 0 0 0 5.76 1.47h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.17-1.24-6.16-3.5-8.38"
+        />
+      </svg>
+    </a>
 
     <script type="module" src="/src/js/main.js"></script>
   </body>

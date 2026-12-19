@@ -34,13 +34,17 @@
   --radius-pill: 999px;
 
   /* Motion */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-editorial: cubic-bezier(0.22, 0.7, 0.2, 1);
+  --ease-out: cubic-bezier(0.22, 0.7, 0.2, 1);
   --duration-fast: 180ms;
   --duration-base: 380ms;
-  --duration-slow: 700ms;
+  --duration-slow: 850ms;
 
   /* Layers */
   --z-header: 40;
+  --z-backdrop: 45;
   --z-drawer: 50;
+  --z-fab: 60;
   --z-modal: 80;
+  --z-preloader: 200;
 }

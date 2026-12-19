@@ -7,7 +7,12 @@
   .newsletter-section,
   .affiliate-section,
   .faq-section,
-  .skip-link {
+  .skip-link,
+  .preloader,
+  .nav-backdrop,
+  .whatsapp-fab,
+  .marquee,
+  .scroll-indicator {
     display: none !important;
   }
 

@@ -8,7 +8,7 @@ export function initGallery() {
 
   grid.innerHTML = STUDIO_PIECES.map(
     (piece) => `
-      <article class="piece-card" data-reveal>
+      <article class="piece-card reveal">
         <button type="button" class="piece-trigger" data-piece-id="${piece.id}" aria-label="Ampliar detalles de ${piece.title}">
           <div class="piece-frame">
             <img

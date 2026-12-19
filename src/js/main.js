@@ -3,27 +3,40 @@ import '@fontsource-variable/inter';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/components.css';
+import '../styles/animations.css';
 import '../styles/print.css';
 
 import { SITE_CONFIG } from './config.js';
 import { initAds } from './ads.js';
 import { initNewsletter } from './newsletter.js';
 import { initGallery } from './gallery.js';
+import {
+  initPreloader,
+  initHeaderScroll,
+  initHeroParallax,
+  initScrollReveals,
+  initFaqAccordion,
+} from './animations.js';
 
 function initNavigation() {
   const toggle = document.querySelector('[data-nav-toggle]');
   const nav = document.querySelector('[data-site-nav]');
+  const backdrop = document.querySelector('[data-nav-backdrop]');
   if (!toggle || !nav) return;
 
   const setOpen = (open) => {
     toggle.setAttribute('aria-expanded', String(open));
     nav.classList.toggle('is-open', open);
+    backdrop?.classList.toggle('is-open', open);
+    document.body.style.overflow = open && window.innerWidth <= 820 ? 'hidden' : '';
   };
 
   toggle.addEventListener('click', () => {
     const isOpen = toggle.getAttribute('aria-expanded') === 'true';
     setOpen(!isOpen);
   });
+
+  backdrop?.addEventListener('click', () => setOpen(false));
 
   nav.addEventListener('click', (event) => {
     if (event.target.closest('a')) {
@@ -37,31 +50,12 @@ function initNavigation() {
       toggle.focus();
     }
   });
-}
 
-function initReveals() {
-  const items = document.querySelectorAll('[data-reveal]');
-  if (!items.length) return;
-
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReduced || !('IntersectionObserver' in window)) {
-    items.forEach((el) => el.setAttribute('data-reveal', 'visible'));
-    return;
-  }
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.setAttribute('data-reveal', 'visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.1, rootMargin: '0px 0px -32px 0px' }
-  );
-
-  items.forEach((el) => observer.observe(el));
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 820 && toggle.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+    }
+  });
 }
 
 function hydrateSiteLinks() {
@@ -79,11 +73,16 @@ function hydrateSiteLinks() {
   });
 }
 
+initPreloader();
+
 document.addEventListener('DOMContentLoaded', () => {
   hydrateSiteLinks();
   initNavigation();
+  initHeaderScroll();
   initGallery();
-  initReveals();
+  initHeroParallax();
+  initScrollReveals();
+  initFaqAccordion();
   initNewsletter();
   initAds();
 });
