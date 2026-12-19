@@ -21,28 +21,17 @@ export const SITE_CONFIG = {
   // Si está vacío, el formulario abrirá un enlace mailto: preconfigurado como alternativa sin backend.
   NEWSLETTER_ACTION: '',
 
-  // TODO: Reemplaza con tus enlaces de afiliado reales (Amazon Associates, tiendas de lanas, etc.).
+  // TODO: Añade aquí tus enlaces de afiliado reales (Amazon Associates, tiendas de lanas, etc.).
+  // Mientras esté vacío ([]), la sección de materiales recomendados se oculta automáticamente en producción.
   AFFILIATE_LINKS: [
+    /*
     {
       title: 'Ganchillo ergonómico 4.0 mm',
       category: 'Herramienta esencial',
       description: 'Punta de aluminio pulido con mango anatómico para sesiones largas de tejido circular sin fatiga.',
       cta: 'Ver material recomendado',
-      url: 'https://ejemplo-afiliado.invalid/ganchillo-4mm',
+      url: 'https://tu-enlace-de-afiliado-real.com',
     },
-    {
-      title: 'Algodón orgánico reciclado 4 cabos',
-      category: 'Fibra circular',
-      description: 'Ovillos de fibra regenerada con torsión firme que define cada aumento y relieve radial.',
-      cta: 'Explorar carta de colores',
-      url: 'https://ejemplo-afiliado.invalid/algodon-reciclado',
-    },
-    {
-      title: 'Marcadores de punto y aguja lanera',
-      category: 'Acabados de estudio',
-      description: 'Set metálico minimalista para señalar inicios de vuelta en espiral y rematar hebras limpiamente.',
-      cta: 'Ver kit de estudio',
-      url: 'https://ejemplo-afiliado.invalid/marcadores-estudio',
-    },
+    */
   ],
 };

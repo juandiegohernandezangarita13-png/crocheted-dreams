@@ -1,14 +1,45 @@
 import { SITE_CONFIG } from '../config.js';
 
-function triggerDownload(blob, filename) {
+function isIOS() {
+  return (
+    /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  );
+}
+
+async function triggerDownload(blob, filename) {
+  // On modern iOS/mobile browsers, Web Share API avoids silent ignores of `download` on blob URLs
+  if (isIOS() && navigator.canShare && typeof File !== 'undefined') {
+    const file = new File([blob], filename, { type: blob.type });
+    if (navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], title: filename });
+        return;
+      } catch (err) {
+        if (err?.name === 'AbortError') return;
+      }
+    }
+  }
+
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
   link.download = filename;
+  link.rel = 'noopener';
+  link.style.display = 'none';
   document.body.appendChild(link);
   link.click();
   link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+  // Fallback for older iOS Safari / in-app WebViews
+  if (isIOS()) {
+    setTimeout(() => {
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }, 150);
+  }
+
+  // Keep object URL alive long enough for mobile browsers to finish reading the Blob
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 
 export function formatPlainText(pattern) {
@@ -36,18 +67,21 @@ export function formatPlainText(pattern) {
   return lines.join('\n');
 }
 
-export function downloadSVG(svgString, filename = 'crocheted-dreams-patron.svg') {
-  const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
-  triggerDownload(blob, filename);
+export async function downloadSVG(svgString, filename = 'crocheted-dreams-patron.svg') {
+  const standalone = svgString.startsWith('<?xml')
+    ? svgString
+    : `<?xml version="1.0" encoding="UTF-8"?>\n${svgString}`;
+  const blob = new Blob([standalone], { type: 'image/svg+xml;charset=utf-8' });
+  await triggerDownload(blob, filename);
 }
 
 function svgToRasterBlob(svgString, { scale = 2, mime = 'image/png', quality = 0.92 } = {}) {
   return new Promise((resolve, reject) => {
-    const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
-    const url = URL.createObjectURL(svgBlob);
+    const encoded = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgString)}`;
     const img = new Image();
+    img.crossOrigin = 'anonymous';
 
-    img.onload = () => {
+    const renderToBlob = () => {
       try {
         const w = (img.naturalWidth || 800) * scale;
         const h = (img.naturalHeight || 800) * scale;
@@ -55,10 +89,13 @@ function svgToRasterBlob(svgString, { scale = 2, mime = 'image/png', quality = 0
         canvas.width = w;
         canvas.height = h;
         const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          reject(new Error('No se pudo inicializar canvas 2D'));
+          return;
+        }
         ctx.fillStyle = '#FFFFFF';
         ctx.fillRect(0, 0, w, h);
         ctx.drawImage(img, 0, 0, w, h);
-        URL.revokeObjectURL(url);
         canvas.toBlob(
           (blob) => {
             if (blob) resolve(blob);
@@ -68,23 +105,26 @@ function svgToRasterBlob(svgString, { scale = 2, mime = 'image/png', quality = 0
           quality
         );
       } catch (err) {
-        URL.revokeObjectURL(url);
         reject(err);
       }
     };
 
-    img.onerror = () => {
-      URL.revokeObjectURL(url);
-      reject(new Error('Error al renderizar el SVG'));
+    img.onload = () => {
+      if (typeof img.decode === 'function') {
+        img.decode().then(renderToBlob).catch(renderToBlob);
+      } else {
+        renderToBlob();
+      }
     };
 
-    img.src = url;
+    img.onerror = () => reject(new Error('Error al renderizar el SVG'));
+    img.src = encoded;
   });
 }
 
 export async function downloadPNG(svgString, filename = 'crocheted-dreams-diagrama.png') {
   const pngBlob = await svgToRasterBlob(svgString, { scale: 2, mime: 'image/png' });
-  triggerDownload(pngBlob, filename);
+  await triggerDownload(pngBlob, filename);
 }
 
 function blobToDataURL(blob) {
@@ -133,10 +173,11 @@ export async function downloadPDF(
   doc.setTextColor(17, 17, 17);
   doc.setFontSize(9.5);
   const summary = `${isEs ? 'Punto' : 'Stitch'}: ${isEs ? pattern.stitchMeta.nameEs : pattern.stitchMeta.nameUs} (${pattern.stitchMeta[pattern.params.terms]})  |  ${isEs ? 'Vueltas' : 'Rounds'}: ${pattern.params.rounds}  |  ${isEs ? 'Puntos totales' : 'Total sts'}: ${pattern.totalStitches}  |  ${isEs ? 'Diámetro aprox.' : 'Est. diameter'}: ~${pattern.estDiameterCm} cm`;
-  doc.text(summary, margin, y);
+  const summaryLines = doc.splitTextToSize(summary, maxWidth);
+  doc.text(summaryLines, margin, y);
+  y += summaryLines.length * 4.5 + 4;
 
   // Diagram image
-  y += 6;
   const imgSize = 112;
   const imgX = (pageWidth - imgSize) / 2;
   doc.addImage(jpegDataUrl, 'JPEG', imgX, y, imgSize, imgSize, undefined, 'FAST');
@@ -180,7 +221,8 @@ export async function downloadPDF(
     doc.text(`${p} / ${totalPages}`, pageWidth - margin, pageHeight - 9, { align: 'right' });
   }
 
-  doc.save(filename);
+  const pdfBlob = doc.output('blob');
+  await triggerDownload(pdfBlob, filename);
 }
 
 export async function copyText(text) {

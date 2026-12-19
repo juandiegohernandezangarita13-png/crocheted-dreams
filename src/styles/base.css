@@ -149,3 +149,14 @@ ol {
     transition: none;
   }
 }
+
+body {
+  overflow-x: clip;
+}
+
+button,
+a,
+input[type='range'],
+.segmented label {
+  touch-action: manipulation;
+}

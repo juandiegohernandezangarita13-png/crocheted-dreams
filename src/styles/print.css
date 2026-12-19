@@ -28,3 +28,15 @@
     break-inside: avoid;
   }
 }
+
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
+@media print {
+  .diagram-stage svg {
+    max-width: 140mm;
+    max-height: 140mm;
+  }
+}

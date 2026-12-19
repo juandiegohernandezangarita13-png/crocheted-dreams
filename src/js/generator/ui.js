@@ -44,14 +44,25 @@ function saveParams(params) {
   }
   const query = toQuery(params);
   if (window.location.search !== query) {
-    window.history.replaceState(null, '', `${window.location.pathname}${query}`);
+    try {
+      window.history.replaceState(null, '', `${window.location.pathname}${query}`);
+    } catch {
+      // Ignore SecurityError in restricted WebViews or iframes
+    }
   }
 }
 
 function renderAffiliates() {
   const container = document.getElementById('affiliate-grid');
   if (!container) return;
+  const section = container.closest('.affiliate-section');
 
+  if (!Array.isArray(SITE_CONFIG.AFFILIATE_LINKS) || SITE_CONFIG.AFFILIATE_LINKS.length === 0) {
+    if (section) section.hidden = true;
+    return;
+  }
+
+  if (section) section.hidden = false;
   container.innerHTML = SITE_CONFIG.AFFILIATE_LINKS.map(
     (item) => `
       <article class="affiliate-card">
@@ -254,8 +265,12 @@ function initGeneratorUI() {
   // Paired range + numeric inputs
   function bindPair(rangeEl, numEl, valEl, key, min, max) {
     const update = (rawVal, clampOnCommit = false) => {
+      if (rawVal === '' && !clampOnCommit) return;
       const parsed = Number(rawVal);
-      if (!Number.isFinite(parsed)) return;
+      if (!Number.isFinite(parsed)) {
+        if (clampOnCommit) numEl.value = String(state[key]);
+        return;
+      }
       const clamped = clampOnCommit ? Math.min(max, Math.max(min, Math.round(parsed))) : parsed;
       state[key] = clamped;
       rangeEl.value = String(Math.min(max, Math.max(min, Math.round(clamped))));
@@ -313,28 +328,48 @@ function initGeneratorUI() {
   });
 
   // Export actions
-  document.getElementById('btn-export-svg')?.addEventListener('click', () => {
-    downloadSVG(currentSVG);
-    setFeedback('SVG descargado.');
-  });
+  const btnSvg = document.getElementById('btn-export-svg');
+  const btnPng = document.getElementById('btn-export-png');
+  const btnPdf = document.getElementById('btn-export-pdf');
 
-  document.getElementById('btn-export-png')?.addEventListener('click', async () => {
+  btnSvg?.addEventListener('click', async () => {
+    btnSvg.disabled = true;
     try {
-      setFeedback('Preparando PNG…');
-      await downloadPNG(currentSVG);
-      setFeedback('PNG descargado.');
-    } catch {
-      setFeedback('No se pudo exportar el PNG.');
+      await downloadSVG(currentSVG);
+      setFeedback('SVG listo.');
+    } catch (err) {
+      console.error('Error exportando SVG:', err);
+      setFeedback('No se pudo exportar el SVG.');
+    } finally {
+      btnSvg.disabled = false;
     }
   });
 
-  document.getElementById('btn-export-pdf')?.addEventListener('click', async () => {
+  btnPng?.addEventListener('click', async () => {
+    btnPng.disabled = true;
+    try {
+      setFeedback('Preparando PNG…');
+      await downloadPNG(currentSVG);
+      setFeedback('PNG listo.');
+    } catch (err) {
+      console.error('Error exportando PNG:', err);
+      setFeedback('No se pudo exportar el PNG.');
+    } finally {
+      btnPng.disabled = false;
+    }
+  });
+
+  btnPdf?.addEventListener('click', async () => {
+    btnPdf.disabled = true;
     try {
       setFeedback('Generando PDF…');
       await downloadPDF(currentPattern, currentSVG);
-      setFeedback('PDF descargado.');
-    } catch {
+      setFeedback('PDF listo.');
+    } catch (err) {
+      console.error('Error exportando PDF:', err);
       setFeedback('No se pudo generar el PDF.');
+    } finally {
+      btnPdf.disabled = false;
     }
   });
 

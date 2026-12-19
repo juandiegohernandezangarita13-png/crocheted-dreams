@@ -79,8 +79,13 @@ export function buildSVG(pattern, options = {}) {
   const headSize = Math.max(2.6, Math.min(8.5, ringWidth * 0.24));
   const pad = Math.max(1.5, ringWidth * 0.14);
 
+  const ariaLabel =
+    params.terms === 'es'
+      ? `Diagrama radial de crochet de ${totalRounds} vueltas`
+      : `Radial crochet diagram with ${totalRounds} rounds`;
+
   const chunks = [
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="Diagrama radial de crochet de ${totalRounds} vueltas">`,
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${ariaLabel}">`,
   ];
 
   if (includeBackground) {

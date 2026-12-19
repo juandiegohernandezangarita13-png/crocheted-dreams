@@ -342,3 +342,52 @@
   color: var(--color-ink-muted);
   max-width: 68ch;
 }
+
+.gen-controls,
+.gen-preview,
+.instructions-card {
+  min-width: 0;
+}
+
+.diagram-stage svg {
+  aspect-ratio: 1 / 1;
+}
+
+.range-pair input[type='range'] {
+  min-height: 2.5rem;
+}
+
+@media (max-width: 767px) {
+  .num-input,
+  .select-input {
+    font-size: 1rem;
+    min-height: 2.75rem;
+  }
+
+  .export-toolbar .btn--sm,
+  .preset-btn {
+    min-height: 2.75rem;
+    padding-inline: 0.9rem;
+  }
+
+  .swatch-remove {
+    min-width: 2rem;
+    min-height: 2rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .stats-bar {
+    gap: 0.5rem;
+    padding: 0.9rem 0.75rem;
+  }
+
+  .stat-value {
+    font-size: 1.15rem;
+  }
+
+  .stat-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.05em;
+  }
+}
