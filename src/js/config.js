@@ -12,6 +12,8 @@ export const SITE_CONFIG = {
   INSTAGRAM_HANDLE: '@crocheteddreamsstudio',
   // TODO: Actualizar con tu correo de estudio y encargos
   CONTACT_EMAIL: 'hola@crocheteddreams.studio',
+  // Número de WhatsApp (solo dígitos, con código de país)
+  WHATSAPP_NUMBER: '48533185621',
 
   // TODO: Añade tu ID de editor de Google AdSense (ej. 'ca-pub-1234567890123456') para activar anuncios.
   // Mientras permanezca vacío (''), no se cargará ningún script de terceros ni se reservará espacio en producción.

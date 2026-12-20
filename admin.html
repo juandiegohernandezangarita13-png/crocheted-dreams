@@ -13,48 +13,63 @@
         <a class="brand-mark" href="./">
           Crocheted Dreams <span>Admin</span>
         </a>
-        <nav class="site-nav" aria-label="Navegación admin">
-          <a class="nav-link" href="./">Ver web</a>
-          <a class="nav-link" href="./generator.html">Generador</a>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="admin-nav"
+          aria-label="Menu"
+        >
+          <span class="nav-toggle-line" aria-hidden="true"></span>
+          <span class="nav-toggle-line" aria-hidden="true"></span>
+          <span class="nav-toggle-line" aria-hidden="true"></span>
+        </button>
+
+        <nav id="admin-nav" class="site-nav" data-site-nav aria-label="Admin navigation">
+          <a class="nav-link" href="./" data-admin-i18n="nav_view">Ver web</a>
+          <a class="nav-link" href="./generator.html" data-admin-i18n="nav_gen">Generador</a>
         </nav>
       </div>
     </header>
+    <div class="nav-backdrop" data-nav-backdrop aria-hidden="true"></div>
 
     <main class="container admin-main">
       <div class="admin-hero">
-        <span class="eyebrow">Gestión editorial · Sin servidor · 100% seguro</span>
-        <h1>Panel de Prendas y Fotos</h1>
-        <p>
+        <span class="eyebrow" data-admin-i18n="eyebrow">Gestión editorial · Sin servidor · 100% seguro</span>
+        <h1 data-admin-i18n="title">Panel de Prendas y Fotos</h1>
+        <p data-admin-i18n="subtitle">
           Sube fotos desde tu teléfono o PC, edita textos en español e inglés y publica directamente en
           tu web sin abrir código ni usar Antigravity. Tu clave personal nunca se guarda en el
           repositorio: vive únicamente en tu navegador.
         </p>
       </div>
 
-      <section class="admin-panel" aria-label="Conexión segura con GitHub">
+      <section class="admin-panel" aria-label="GitHub connection">
         <div class="admin-panel-head">
-          <h2>1. Conexión segura con GitHub</h2>
-          <span id="gh-badge" class="admin-badge">Sin conectar</span>
+          <h2 data-admin-i18n="conn_heading">1. Conexión segura con GitHub</h2>
+          <span id="gh-badge" class="admin-badge" data-admin-i18n="badge_disconnected">Sin conectar</span>
         </div>
 
         <div class="admin-grid-2">
           <div class="admin-field">
-            <label for="gh-owner">Usuario de GitHub</label>
+            <label for="gh-owner" data-admin-i18n="lbl_owner">Usuario de GitHub</label>
             <input id="gh-owner" class="input-field" value="juandiegohernandezangarita13-png" />
           </div>
           <div class="admin-field">
-            <label for="gh-repo">Repositorio</label>
+            <label for="gh-repo" data-admin-i18n="lbl_repo">Repositorio</label>
             <input id="gh-repo" class="input-field" value="crocheted-dreams" />
           </div>
         </div>
 
         <div class="admin-grid-2" style="margin-top: 1rem;">
           <div class="admin-field">
-            <label for="gh-branch">Rama</label>
+            <label for="gh-branch" data-admin-i18n="lbl_branch">Rama</label>
             <input id="gh-branch" class="input-field" value="main" />
           </div>
           <div class="admin-field">
-            <label for="gh-token">Token personal (Fine-grained PAT)</label>
+            <label for="gh-token" data-admin-i18n="lbl_token">Token personal (Fine-grained PAT)</label>
             <input
               id="gh-token"
               class="input-field"
@@ -67,20 +82,20 @@
 
         <label class="checkbox-label" style="margin-top: 0.9rem;">
           <input id="gh-remember" type="checkbox" />
-          <span>Recordar token en este dispositivo (solo si es tu teléfono o PC personal)</span>
+          <span data-admin-i18n="lbl_remember">Recordar token en este dispositivo (solo si es tu teléfono o PC personal)</span>
         </label>
 
         <div class="admin-actions">
-          <button type="button" id="btn-connect" class="btn btn--primary">Conectar y cargar catálogo</button>
-          <button type="button" id="btn-logout" class="btn">Borrar token</button>
-          <button type="button" id="btn-download-json" class="btn">Descargar respaldo JSON</button>
+          <button type="button" id="btn-connect" class="btn btn--primary" data-admin-i18n="btn_connect">Conectar y cargar catálogo</button>
+          <button type="button" id="btn-logout" class="btn" data-admin-i18n="btn_logout">Borrar token</button>
+          <button type="button" id="btn-download-json" class="btn" data-admin-i18n="btn_download">Descargar respaldo JSON</button>
         </div>
 
         <details class="faq-details" style="margin-top: 1.25rem;">
-          <summary class="faq-summary" style="font-size: 1rem; padding: 0.9rem 1.1rem;">
+          <summary class="faq-summary" style="font-size: 1rem; padding: 0.9rem 1.1rem;" data-admin-i18n="help_summary">
             ¿Cómo creo mi token seguro de un solo minuto?
           </summary>
-          <div class="faq-answer admin-help" style="padding: 0 1.1rem 1rem;">
+          <div class="faq-answer admin-help" style="padding: 0 1.1rem 1rem;" id="admin-help-steps">
             <ol>
               <li>Ve a GitHub → <strong>Settings → Developer settings → Personal access tokens → Fine-grained tokens</strong>.</li>
               <li>Pulsa <strong>Generate new token</strong> y ponle nombre <code>crocheted-dreams-admin</code>.</li>
@@ -94,10 +109,10 @@
         <p id="admin-status" class="admin-status" role="status" aria-live="polite"></p>
       </section>
 
-      <section class="admin-panel" aria-label="Editor de prendas">
+      <section class="admin-panel" aria-label="Garment editor">
         <div class="admin-panel-head">
-          <h2>2. Tus Prendas</h2>
-          <button type="button" id="btn-add-piece" class="btn btn--primary btn--sm">+ Añadir prenda</button>
+          <h2 data-admin-i18n="pieces_heading">2. Tus Prendas</h2>
+          <button type="button" id="btn-add-piece" class="btn btn--primary btn--sm" data-admin-i18n="btn_add">+ Añadir prenda</button>
         </div>
 
         <div id="admin-pieces-list" class="admin-pieces-list"></div>
@@ -105,7 +120,7 @@
 
       <div class="admin-sticky-bar">
         <span id="admin-count" class="eyebrow">0 prendas</span>
-        <button type="button" id="btn-publish" class="btn btn--primary">Publicar en GitHub</button>
+        <button type="button" id="btn-publish" class="btn btn--primary" data-admin-i18n="btn_publish">Publicar en GitHub</button>
       </div>
     </main>
 

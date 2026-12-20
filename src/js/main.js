@@ -20,6 +20,7 @@ import {
 import { initI18n } from './i18n.js';
 
 function initNavigation() {
+  const header = document.querySelector('.site-header');
   const toggle = document.querySelector('[data-nav-toggle]');
   const nav = document.querySelector('[data-site-nav]');
   const backdrop = document.querySelector('[data-nav-backdrop]');
@@ -29,6 +30,7 @@ function initNavigation() {
     toggle.setAttribute('aria-expanded', String(open));
     nav.classList.toggle('is-open', open);
     backdrop?.classList.toggle('is-open', open);
+    header?.classList.toggle('menu-open', open);
     document.body.style.overflow = open && window.innerWidth <= 820 ? 'hidden' : '';
   };
 
@@ -69,6 +71,16 @@ function hydrateSiteLinks() {
       el.textContent = SITE_CONFIG.CONTACT_EMAIL;
     }
   });
+  document.querySelectorAll('[data-whatsapp-link]').forEach((el) => {
+    const number = String(SITE_CONFIG.WHATSAPP_NUMBER || '').replace(/\D/g, '');
+    if (number) {
+      const msg =
+        document.documentElement.lang === 'en'
+          ? 'Hi Crocheted Dreams Studio, I would like to inquire about a piece or commission'
+          : 'Hola Crocheted Dreams Studio, quisiera consultar por una pieza o encargo';
+      el.href = `https://wa.me/${number}?text=${encodeURIComponent(msg)}`;
+    }
+  });
   document.querySelectorAll('[data-current-year]').forEach((el) => {
     el.textContent = String(new Date().getFullYear());
   });
@@ -77,14 +89,16 @@ function hydrateSiteLinks() {
 initPreloader();
 
 document.addEventListener('DOMContentLoaded', () => {
-  hydrateSiteLinks();
   initNavigation();
   initHeaderScroll();
   initGallery();
   initI18n();
+  hydrateSiteLinks();
   initHeroParallax();
   initScrollReveals();
   initFaqAccordion();
   initNewsletter();
   initAds();
 });
+
+document.addEventListener('cd:langchange', hydrateSiteLinks);
