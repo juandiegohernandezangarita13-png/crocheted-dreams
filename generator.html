@@ -106,10 +106,10 @@
         </button>
 
         <nav id="site-nav" class="site-nav" data-site-nav aria-label="Navegación principal">
-          <a class="nav-link" href="./#estudio">Estudio</a>
-          <a class="nav-link" href="./#piezas">Piezas</a>
-          <a class="nav-link" href="./#encargos">Encargos</a>
-          <a class="nav-link nav-link--cta" href="./generator.html" aria-current="page">Generador de patrones</a>
+          <a class="nav-link" href="./#estudio" data-i18n="nav_studio">Estudio</a>
+          <a class="nav-link" href="./#piezas" data-i18n="nav_pieces">Piezas</a>
+          <a class="nav-link" href="./#encargos" data-i18n="nav_commissions">Encargos</a>
+          <a class="nav-link nav-link--cta" href="./generator.html" aria-current="page" data-i18n="nav_generator">Generador de patrones</a>
         </nav>
       </div>
     </header>
@@ -118,9 +118,9 @@
     <main id="contenido">
       <section class="gen-hero">
         <div class="container">
-          <span class="eyebrow">Herramienta gratuita · 100% Client-Side</span>
+          <span class="eyebrow" data-i18n="gen_eyebrow">Herramienta gratuita · 100% Client-Side</span>
           <h1>Circular Crochet Pattern Generator</h1>
-          <p>
+          <p data-i18n="gen_sub">
             Calcula al instante las vueltas de tu tejido circular, distribuye o escalona aumentos,
             previsualiza el diagrama radial con símbolos estándar y descarga tu patrón gratis en SVG, PNG o PDF.
           </p>
@@ -235,12 +235,12 @@
           <div id="diagram-stage" class="diagram-stage"></div>
 
           <div class="export-toolbar" aria-label="Exportar patrón">
-            <button type="button" id="btn-export-pdf" class="btn btn--primary btn--sm">Descargar PDF</button>
-            <button type="button" id="btn-export-png" class="btn btn--sm">Descargar PNG</button>
-            <button type="button" id="btn-export-svg" class="btn btn--sm">Descargar SVG</button>
-            <button type="button" id="btn-copy-text" class="btn btn--sm">Copiar texto</button>
-            <button type="button" id="btn-print" class="btn btn--sm">Imprimir</button>
-            <button type="button" id="btn-copy-link" class="btn btn--accent btn--sm">Copiar enlace</button>
+            <button type="button" id="btn-export-pdf" class="btn btn--primary btn--sm" data-i18n="gen_export_pdf">Descargar PDF</button>
+            <button type="button" id="btn-export-png" class="btn btn--sm" data-i18n="gen_export_png">Descargar PNG</button>
+            <button type="button" id="btn-export-svg" class="btn btn--sm" data-i18n="gen_export_svg">Descargar SVG</button>
+            <button type="button" id="btn-copy-text" class="btn btn--sm" data-i18n="gen_copy_text">Copiar texto</button>
+            <button type="button" id="btn-print" class="btn btn--sm" data-i18n="gen_print">Imprimir</button>
+            <button type="button" id="btn-copy-link" class="btn btn--accent btn--sm" data-i18n="gen_copy_link">Copiar enlace</button>
             <span id="export-feedback" class="export-feedback" role="status" aria-live="polite"></span>
           </div>
 

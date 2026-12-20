@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Admin Studio — Crocheted Dreams</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-mark" href="./">
+          Crocheted Dreams <span>Admin</span>
+        </a>
+        <nav class="site-nav" aria-label="Navegación admin">
+          <a class="nav-link" href="./">Ver web</a>
+          <a class="nav-link" href="./generator.html">Generador</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container admin-main">
+      <div class="admin-hero">
+        <span class="eyebrow">Gestión editorial · Sin servidor · 100% seguro</span>
+        <h1>Panel de Prendas y Fotos</h1>
+        <p>
+          Sube fotos desde tu teléfono o PC, edita textos en español e inglés y publica directamente en
+          tu web sin abrir código ni usar Antigravity. Tu clave personal nunca se guarda en el
+          repositorio: vive únicamente en tu navegador.
+        </p>
+      </div>
+
+      <section class="admin-panel" aria-label="Conexión segura con GitHub">
+        <div class="admin-panel-head">
+          <h2>1. Conexión segura con GitHub</h2>
+          <span id="gh-badge" class="admin-badge">Sin conectar</span>
+        </div>
+
+        <div class="admin-grid-2">
+          <div class="admin-field">
+            <label for="gh-owner">Usuario de GitHub</label>
+            <input id="gh-owner" class="input-field" value="juandiegohernandezangarita13-png" />
+          </div>
+          <div class="admin-field">
+            <label for="gh-repo">Repositorio</label>
+            <input id="gh-repo" class="input-field" value="crocheted-dreams" />
+          </div>
+        </div>
+
+        <div class="admin-grid-2" style="margin-top: 1rem;">
+          <div class="admin-field">
+            <label for="gh-branch">Rama</label>
+            <input id="gh-branch" class="input-field" value="main" />
+          </div>
+          <div class="admin-field">
+            <label for="gh-token">Token personal (Fine-grained PAT)</label>
+            <input
+              id="gh-token"
+              class="input-field"
+              type="password"
+              autocomplete="off"
+              placeholder="github_pat_..."
+            />
+          </div>
+        </div>
+
+        <label class="checkbox-label" style="margin-top: 0.9rem;">
+          <input id="gh-remember" type="checkbox" />
+          <span>Recordar token en este dispositivo (solo si es tu teléfono o PC personal)</span>
+        </label>
+
+        <div class="admin-actions">
+          <button type="button" id="btn-connect" class="btn btn--primary">Conectar y cargar catálogo</button>
+          <button type="button" id="btn-logout" class="btn">Borrar token</button>
+          <button type="button" id="btn-download-json" class="btn">Descargar respaldo JSON</button>
+        </div>
+
+        <details class="faq-details" style="margin-top: 1.25rem;">
+          <summary class="faq-summary" style="font-size: 1rem; padding: 0.9rem 1.1rem;">
+            ¿Cómo creo mi token seguro de un solo minuto?
+          </summary>
+          <div class="faq-answer admin-help" style="padding: 0 1.1rem 1rem;">
+            <ol>
+              <li>Ve a GitHub → <strong>Settings → Developer settings → Personal access tokens → Fine-grained tokens</strong>.</li>
+              <li>Pulsa <strong>Generate new token</strong> y ponle nombre <code>crocheted-dreams-admin</code>.</li>
+              <li>En <strong>Repository access</strong> elige <strong>Only select repositories → crocheted-dreams</strong>.</li>
+              <li>En <strong>Permissions → Repository permissions → Contents</strong> elige <strong>Read and write</strong>.</li>
+              <li>Genera el token, pégalo arriba y pulsa <strong>Conectar y cargar catálogo</strong>.</li>
+            </ol>
+          </div>
+        </details>
+
+        <p id="admin-status" class="admin-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="admin-panel" aria-label="Editor de prendas">
+        <div class="admin-panel-head">
+          <h2>2. Tus Prendas</h2>
+          <button type="button" id="btn-add-piece" class="btn btn--primary btn--sm">+ Añadir prenda</button>
+        </div>
+
+        <div id="admin-pieces-list" class="admin-pieces-list"></div>
+      </section>
+
+      <div class="admin-sticky-bar">
+        <span id="admin-count" class="eyebrow">0 prendas</span>
+        <button type="button" id="btn-publish" class="btn btn--primary">Publicar en GitHub</button>
+      </div>
+    </main>
+
+    <script type="module" src="/src/js/main.js"></script>
+    <script type="module" src="/src/js/admin.js"></script>
+  </body>
+</html>

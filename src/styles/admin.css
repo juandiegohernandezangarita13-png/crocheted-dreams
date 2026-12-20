@@ -1,0 +1,226 @@
+/* Admin Studio — Editorial Minimal CMS */
+.admin-main {
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.admin-hero {
+  display: grid;
+  gap: 0.85rem;
+  margin-bottom: 2.25rem;
+}
+
+.admin-hero h1 {
+  font-size: var(--text-3xl);
+}
+
+.admin-hero p {
+  max-width: 62ch;
+  color: var(--color-ink-muted);
+}
+
+.admin-panel {
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-surface);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  margin-bottom: 2rem;
+}
+
+.admin-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.admin-panel-head h2 {
+  font-size: var(--text-xl);
+}
+
+.admin-grid-2 {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 720px) {
+  .admin-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.admin-field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.admin-field label {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.admin-field textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 1.25rem;
+}
+
+.admin-status {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+  display: none;
+}
+
+.admin-status.is-visible {
+  display: block;
+}
+
+.admin-status.is-error {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.admin-status.is-ok {
+  border-color: #1f5c43;
+  color: #1f5c43;
+}
+
+.admin-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.admin-badge.is-connected {
+  border-color: #1f5c43;
+  color: #1f5c43;
+}
+
+.admin-pieces-list {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.admin-piece-card {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+}
+
+@media (min-width: 820px) {
+  .admin-piece-card {
+    grid-template-columns: 200px 1fr;
+    align-items: start;
+  }
+}
+
+.admin-photo-box {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.admin-photo-preview {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface-alt);
+}
+
+.admin-file-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--color-ink);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.25s var(--ease-lux),
+    color 0.25s var(--ease-lux);
+}
+
+.admin-file-label:hover {
+  background-color: var(--color-ink);
+  color: var(--color-bg);
+}
+
+.admin-file-label input {
+  display: none;
+}
+
+.admin-piece-fields {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.admin-piece-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.admin-help {
+  font-size: var(--text-xs);
+  color: var(--color-ink-muted);
+  line-height: 1.55;
+}
+
+.admin-help ol {
+  padding-left: 1.25rem;
+  margin-top: 0.5rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.admin-help code {
+  font-family: var(--font-mono);
+  background: rgba(17, 17, 17, 0.06);
+  padding: 0.1rem 0.35rem;
+}
+
+.admin-sticky-bar {
+  position: sticky;
+  bottom: 1rem;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--color-ink);
+  background-color: rgba(250, 248, 244, 0.96);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 18px 36px -20px rgba(17, 17, 17, 0.35);
+}

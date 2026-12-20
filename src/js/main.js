@@ -17,6 +17,7 @@ import {
   initScrollReveals,
   initFaqAccordion,
 } from './animations.js';
+import { initI18n } from './i18n.js';
 
 function initNavigation() {
   const toggle = document.querySelector('[data-nav-toggle]');
@@ -80,6 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initNavigation();
   initHeaderScroll();
   initGallery();
+  initI18n();
   initHeroParallax();
   initScrollReveals();
   initFaqAccordion();
